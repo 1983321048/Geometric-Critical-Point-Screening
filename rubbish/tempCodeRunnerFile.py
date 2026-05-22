@@ -1,0 +1,5 @@
+    print()
+    print(cheat_find_nerual_point(collect_cp_1))
+    print()
+    print(cheat_find_nerual_point(collect_cp_2))
+    print()

@@ -1,0 +1,352 @@
+% This is samplepaper.tex, a sample chapter demonstrating the
+% LLNCS macro package for Springer Computer Science proceedings;
+% Version 2.21 of 2022/01/12
+%
+\documentclass[runningheads]{llncs}
+\usepackage{multirow}
+\usepackage{xeCJK}     % 加载AMIA模板
+\usepackage{cite}
+\usepackage{amssymb}
+% 下面三行是 Overleaf 自带字体，直接可用
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+%
+\usepackage[T1]{fontenc}
+% T1 fonts will be used to generate the final print and online PDFs,
+% so please use T1 fonts in your manuscript whenever possible.
+% Other font encondings may result in incorrect characters.
+%
+\usepackage{graphicx}
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+%
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\begin{document}
+%
+\title{利用线性关系快速查找关键点}
+%
+%\titlerunning{Abbreviated paper title}
+% If the paper title is too long for the running head, you can set
+% an abbreviated paper title here
+%
+\author{唐培尧\inst{1}\orcidID{0000-1111-2222-3333} \and
+Second Author\inst{2,3}\orcidID{1111-2222-3333-4444} \and
+Third Author\inst{3}\orcidID{2222--3333-4444-5555}}
+%
+\authorrunning{F. Author et al.}
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+\institute{Princeton University, Princeton NJ 08544, USA \and
+Springer Heidelberg, Tiergartenstr. 17, 69121 Heidelberg, Germany
+\email{lncs@springer.com}\\
+\url{http://www.springer.com/gp/computer-science/lncs} \and
+ABC Institute, Rupert-Karls-University Heidelberg, Heidelberg, Germany\\
+\email{\{abc,lncs\}@uni-heidelberg.de}}
+%
+\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+The abstract should briefly summarize the contents of the paper in
+150--250 words.
+
+\keywords{First keyword  \and Second keyword \and Another keyword.}
+\end{abstract}
+%
+%
+%
+\section{Introduction}
+\subsection{A Subsection Sample}
+Please note that the first paragraph of a section or subsection is
+not indented. The first paragraph that follows a table, figure,
+equation etc. does not need an indent, either.
+
+Subsequent paragraphs, however, are indented.
+\subsubsection{Sample Heading (Third Level)} Only two levels of
+headings should be numbered. Lower level headings remain unnumbered;
+they are formatted as run-in headings.
+
+\paragraph{Sample Heading (Fourth Level)}
+The contribution should contain no more than four levels of
+headings. Table~\ref{tab1} gives a summary of all heading levels.
+
+\begin{table}
+\caption{Table captions should be placed above the
+tables.}\label{tab1}
+\begin{tabular}{|l|l|l|}
+\hline
+Heading level &  Example & Font size and style\\
+\hline
+Title (centered) &  {\Large\bfseries Lecture Notes} & 14 point, bold\\
+1st-level heading &  {\large\bfseries 1 Introduction} & 12 point, bold\\
+2nd-level heading & {\bfseries 2.1 Printing Area} & 10 point, bold\\
+3rd-level heading & {\bfseries Run-in Heading in Bold.} Text follows & 10 point, bold\\
+4th-level heading & {\itshape Lowest Level Heading.} Text follows & 10 point, italic\\
+\hline
+\end{tabular}
+\end{table}
+
+
+\noindent Displayed equations are centered and set on a separate
+line.
+\begin{equation}
+x + y = z
+\end{equation}
+Plea
+se try to avoid rasterized images for line-art diagrams and
+schemas. Whenever possible, use vector graphics instead (see
+Fig.~\ref{fig1}).
+
+\begin{figure}
+\includegraphics[width=\textwidth]{fig1.eps}
+\caption{A figure caption is always placed below the illustration.
+Please note that short captions are centered, while long ones are
+justified by the macro package automatically.} \label{fig1}
+\end{figure}
+
+\begin{theorem}
+This is a sample theorem. The run-in heading is set in bold, while
+the following text appears in italics. Definitions, lemmas,
+propositions, and corollaries are styled the same way.
+\end{theorem}
+%
+% the environments 'definition', 'lemma', 'proposition', 'corollary',
+% 'remark', and 'example' are defined in the LLNCS documentclass as well.
+%
+\begin{proof}
+Proofs, examples, and remarks have the initial word in italics,
+while the following text appears in normal font.
+\end{proof}
+For citations of references, we prefer the use of square brackets
+and consecutive numbers. Citations using labels or the author/year
+convention are also acceptable. The following bibliography provides
+a sample reference list with entries for journal
+articles~\cite{ref_article1}, an LNCS chapter~\cite{ref_lncs1}, a
+book~\cite{ref_book1}, proceedings without editors~\cite{ref_proc1},
+and a homepage~\cite{ref_url1}. Multiple citations are grouped
+\cite{ref_article1,ref_lncs1,ref_book1},
+\cite{ref_article1,ref_book1,ref_proc1,ref_url1}.
+
+\section{Related Work}
+\section{Preliminaries}
+\subsection{神经网络参数提取攻击}
+Carlini et al\cite{10.1007/978-3-030-56877-1_7}提出了对神经网络参数提取的差分攻击，主要步骤包括特征签名提取、符号恢复，Canales-Martínez et al\cite{canales2024polynomial}在此基础上开发了神经元摆动方法，成功将符号提取的时间复杂度提升至多项式时间。Foerster et al\cite{NEURIPS2024_22ae669a}的研究显示签名的提取是神经网络参数提取的主要瓶颈。签名提取主要步骤包括收集临界点，恢复部分签名，合并部分签名、查找签名中缺失的条目、计算偏差、提升签名精度。由于攻击是逐层展开的，因此对于当前攻击的隐藏层来说，其他层神经元临界点是没有意义的，而目前辨别当前隐藏层神经元临界点的方法主要采用对随机搜索的所有临界点进行签名恢复，由于后层神经元临界点受前层神经元激活状态的影响，计算的签名，大概率不相同，因此一旦获取足够数量相同的签名时，就认为这些临界点是属于当初隐藏层的神经元。但是收集足够多的临界点，实际需要的临界点只占所有临界点的一小部分，而对收集到的所有临界点恢复部分签名需要消耗大量查询和时间。而对于以RELU函数为激活函数的神经网络，可以仅通过临界点位置关系快速过滤属于当前隐藏层神经元的临界点。
+\subsection{Basic Definitions and Notation}
+我们遵循\cite{10.1007/978-3-030-56877-1_7}中给出的定义和符号来介绍接下来的几个重要的正式定义。
+在本文中，我们仅聚焦神经元的签名恢复中神经元临界点的过滤筛选，参数恢复的计算方法\cite{10.1007/978-3-030-56877-1_7}和符号恢复\cite{canales2024polynomial}的方法请参考相关文献。
+\begin{definition}一个k层神经网络是由线性层$f_i$与激活函数$\sigma$交替组成的分段线性函数$f:\mathcal{X}\to \mathcal{Y}$:
+\begin{equation}
+f = f_{k+1} \circ \sigma \circ f_{k} \circ \cdots \circ \sigma \circ f_1
+\end{equation}
+本文仅研究实数域上的深度神经网络(DNN)，其中 $\mathcal{X}=\mathbb{R}^{d_0}$，$\mathcal{Y}=\mathbb{R}^{d_{k+1}}$ ，仅考虑使用RELU作为激活函数的神经网络，$\sigma:x\to \max(x, 0)$。
+\end{definition}
+\begin{definition}神经网络的第 $j$ 层（$1 \leq j \leq k+1$）由一个仿射线性变换构成，其输入为前一层的激活输出，输出为：
+\begin{equation}
+f_j(x) = A^{(j)}x + b^{(j)}
+\end{equation}
+其中 $A^{(j)} \in \mathbb{R}^{d_j \times d_{j-1}}$ 为第 $j$ 层的权重矩阵，$b^{(j)} \in \mathbb{R}^{d_j}$ 为第 $j$ 层的偏置向量，$d_j$ 为第 $j$ 层的神经元数量，$d_0$ 为输入层维度，$d_{k+1}$ 为输出层维度。
+\end{definition}
+
+\begin{definition}[神经元总数]
+神经网络的总神经元数 $N$ 为所有隐藏层神经元数量之和，即：
+\begin{equation}
+N = \sum_{j=1}^{k} d_j
+\end{equation}
+输出层不包含ReLU激活函数，因此不计入神经元总数。
+\end{definition}
+\begin{definition}[神经网络结构]
+一个神经网络的结构由以下三部分完全确定：
+\begin{enumerate}
+    \item 网络的总隐藏层数 $k$；
+    \item 每层的维度序列 $\{d_0, d_1, \dots, d_k, d_{k+1}\}$；
+    \item 对各层权重 $A^{(j)}$ 和偏置 $b^{(j)}$ 施加的任何额外约束（如卷积层的稀疏性约束）。
+\end{enumerate}
+本文使用简写 $a$-$b$-$c$ 表示全连接神经网络结构，例如 $784$-$32$-$1$ 表示输入维度784、单隐藏层32个神经元、输出维度1的网络。
+\end{definition}
+
+\begin{definition}[神经元激活状态与输入值]
+对于第 $j$ 层（$1 \leq j \leq k$）的任意神经元 $\eta$：
+\begin{enumerate}
+    \item $V(\eta; x)$ 表示输入为 $x$ 时，该神经元在ReLU激活前的输入值；
+    \item $S(\eta; x)$ 表示该神经元的激活状态，定义为：
+    \begin{equation}
+    S(\eta; x) = \sigma(V(\eta; x)) = \max(V(\eta; x), 0)
+    \end{equation}
+    若 $S(\eta; x) > 0$，称该神经元处于激活状态；若 $S(\eta; x) = 0$，称该神经元处于抑制状态。
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[临界点]
+对于第 $j$ 层的任意神经元 $\eta$，若输入 $x$ 满足：
+\begin{equation}
+V(\eta; x) = 0
+\end{equation}
+则称 $x$ 为神经元 $\eta$ 的一个临界点，记为 $x \in W(\eta)$。临界点是ReLU神经网络中唯一的非线性点，仅在此处神经元的激活状态会发生翻转。
+\end{definition}
+
+\begin{definition}
+对于第 $j$ 层的任意神经元 $\eta_{j,i}$，其所有临界点构成的集合 $W(\eta_{j,i})$ 称为该神经元的临界点超平面。
+根据定义5，临界点满足 $A^{(j)}_{i,:} \cdot X_j + b^{(j)}_i = 0$，则所有层的临界点超平面均可统一表示为：
+\begin{equation}
+A^{(j)}_{i} \cdot X_j + b^{(j)}_i = 0
+\end{equation}
+其中 $X_{j-1}$ 为第 $j$ 层的输入。
+\begin{enumerate}
+    \item 当 $j=1$（第一层隐藏层）时，$X_1=Y_0=X_0=x$ 为原始输入，因此 $W(\eta_{1,i})$ 是输入空间 $\mathbb{R}^{d_0}$ 中的一个全局线性超平面；
+    \item 当 $j \geq 2$（深层隐藏层）时，$X_{j-1} = Y_{j-1} = \sigma(f_{j-1}(X_{j-1}))$ 是前层ReLU激活后的分段线性函数，因此 $W(\eta_{j,i})$ 被前层非线性作用“弯曲”为分段线性超平面，其形状依赖于前层所有神经元的激活状态。
+\end{enumerate}
+\end{definition}
+\subsection{Carlini 等人的攻击方法}
+我们简要描述Carlini等人的攻击方法。
+\subsubsection{查找临界点}ReLU 神经网络是分段线性函数。若两点之间没有任何神经元发生激活 / 失活状态切换（即区间内无临界点），则该区间内的模型输出严格满足线性关系 —— 中点的输出值等于两端点输出值的算术平均值。若该线性关系不成立，则说明区间内存在至少一个临界点。随机选取初始输入点和搜索方向构造搜索线段，计算线段两端点的输出值；验证中点输出是否等于两端点输出的平均值，若不相等则区间内存在临界点，迭代二分缩小区间，直到定位到满足精度要求的临界点。
+\subsubsection{特征恢复}
+在单个神经元的临界点处，仅该神经元的激活状态会随微小输入扰动发生切换，此时计算输入方向的二阶有限差分，其值直接对应该神经元输入权重与后续层输出权重的乘积，可推导出同层神经元权重的比例关系，
+\subsubsection{符号恢复}
+Carlini 等人的方法采用 "先计算、后聚类" 的策略，该策略的设计初衷是解决 "如何在未知层归属的情况下区分当前层与深层临界点" 这一核心问题。
+这种方法要求收集大量临界点，逐个临界点进行参数计算，参数计算需要消耗大量查询。本章提出一种利用超平面线性特性的临界点过滤方法，可以有效过滤筛选前2层隐藏层神经元临界点，显著减少需要计算的临界点的数量，实现查询复杂度的数量级降低。
+Carlini等人观察到任意神经元的临界点超平面，仅在其所在层的输入空间中是全局线性的；当映射到原始输入空间时，会被所有前层的ReLU非线性作用逐级弯曲成分段线性超平面。基于这一性质，可以推导出一个关键的统计规律，构成了"先计算、后聚类"策略的理论基石：
+\begin{itemize}
+    \item 对于当前正在提取的第 $j$ 层神经元，其临界点在第 $j$ 层输入空间中满足同一个线性方程：
+    \begin{equation}
+    A^{(j)}_i X_j + b^{(j)}_i = 0
+    \end{equation}
+    其中 $A^{(j)}_i$ 为第 $j$ 层第 $i$ 个神经元的权重行向量，$b^{(j)}_i$ 为对应偏置，$X_j$ 为第 $j$ 层的输入。因此从理论上讲，从该神经元任意临界点计算出的参数应该是一致的。
+    \item 对于所有比 $j$ 更深的层（第 $j+1, j+2, \dots, k$ 层），其临界点超平面在映射到原始输入空间时，已经被前 $j$ 层的非线性作用严重弯曲。因此从不同位置的临界点计算出的"伪参数"会呈现随机分布，几乎不会重复出现。
+\end{itemize}
+当我们对大量未知归属的候选临界点计算参数后，出现频率显著高于随机水平的参数值，更有可能属于当前正在提取的第 $j$ 层神经元。
+这一准则可以逐层递归应用，形成完整的逐层提取流水线：提取完第 $j$ 层后，利用已提取的参数计算所有候选点的第 $j$ 层输出，过滤掉所有属于第 $j$ 层的临界点，再对剩余的候选点集合应用完全相同的"先计算、后聚类"策略提取第 $j+1$ 层，直至所有隐藏层提取完毕。
+
+\section{临界点线性过滤技术}
+
+\subsection{过滤第一层隐藏层神经元临界点}
+后层神经元超平面在经过前层神经元超平面时，后层神经元超平面会发生弯曲的现象，这是因为前层神经元在激活和不激活状态下（这里怎么说清楚）。基于这种特性，我们随机选择原点附近的一个点$x_0$，选择一个随机方向$d_0$和固定步长$s$，令$x_1=x_0+d_0s,x_2=x_0-d_0s$，再选择任意方向$d_1\neq d_0$，从$x_0,x_1,x_2$沿$d_1$正反方向搜索临界点，分别将这三条直线记为$l_0,l_1,l_2$。这些直线每于一个神经元超平面相交，就会发现一个神经元的临界点，这些临界点点集记作$C_0,C_1,C_2$。由于$x_0,x_1,x_2$位于同一直线，并且朝相同方向$d_1$移动搜索临界点，因此搜索到的所有临界点都位于同一2D region$P$上。由于第一层隐藏层神经元超平面不会发生弯曲，因此$l_0,l_1,l_2$中任意一条直线若能与第一层隐藏层神经元超平面$Q$相交，其他两条直线也必然会与平面$Q$相交。不妨假设某个神经元超平面$Q_u$与$l_0,l_1,l_2$相交于点$p_0,p_1,p_2$，如果$Q_u$在$P$上没有发生弯曲，由于$l_0,l_1,l_2$是距离相同的三条平行线，必然有$p_0=\frac{p_1+p_2}{2}$。如果如果$Q_u$在$P$上发生弯曲
+如果某个神经元的临界超平面$Q$在$P$上发生弯曲，几乎不可能有$p_0=\frac{p_1+p_2}{2}$。Fig.~\ref{fig2}).只要确保步长$s$足够大，就可以保证所有非第一层神经元超平面在$P$上发生弯曲。因此我们只要找到所有满足\begin{equation}p_0=\frac{p_1+p_2}{2},p_0\in C_0,p_1\in C_1,p_2\in C_2\end{equation}就可以找到属于第一层隐藏层神经元的关键点，并且$p_0,p_1,p_2$属于同一神经元临界点。在实践中，发现Carlini et al利用临界点恢复部分签名的算法，在多个神经元超平面交界处会产生错误结果。（这里怎么说清楚）因为其算法是借助超平面两侧不同偏导计算权重和偏置，一旦临界点附近存在3种及以上线性区域时，计算出的权重就产生错误。利用$p_0,p_1,p_2$任意一点计算出权重$w$和偏置$b$后，可以借助其他两个点验证$w$,$b$是否正确。
+\begin{figure}
+\includegraphics[width=\textwidth]{fig1.eps}
+\caption{A figure caption is always placed below the illustration.
+Please note that short captions are centered, while long ones are
+justified by the macro package automatically.} \label{fig2}
+\end{figure}
+
+\subsection{过滤第二层隐藏层神经元临界点}
+过滤第二层隐藏层神经元临界点的方法需要神经网络前2层保持收缩，即第一层神经元数量不少于输入层神经元的数量，第二层神经元数量不少于第一层神经元数量。借助4.1节相同的思想，如果我们找到一个2D region$P$，如果在$P$上，所有第一层神经元激活状态都不发生改变，$Q$在$P$上就不会发生弯曲，那么只要$P$与第二层隐藏层神经元超平面$Q$不平行，$P$和$Q$的交集$S$将是一条直线。除第一层隐藏层神经元外，由于上一层神经元可能处于不激活的状态，因此得到一个正确的临界点，只能恢复其中部分权重信息。如果神经网络前2层保持收缩，第一层隐藏层特征和符号恢复后，通过解方程的方式，可以找到一个连续的线性空间$M$，在这个线性空间$M$上，第一层隐藏层输出全部不小于$0$，如果在这个空间$M$上找到第二层神经元的一个临界点，那么就可以一次性恢复该神经元的所有特征。与第一层隐藏层不同，第一层每个神经元输入范围为$R$，第一层隐藏层因为RELU函数的存在，第二层隐藏层的输入空间被限定在$R^+_0$，如果按照4.1节方式采用三条平行线搜集临界点，极有可能发生图三的现象，导致无法找到第二层神经元临界点。因此我们在第二层输入空间上选个1个起始点$x_0$，在$M$里一条直线上选择3个终点$z_1,z_2,z_3$，在线段$\overline{x_0z_1},\overline{x_0z_2},\overline{x_0z_3}$上收集到临界点点集$C_0,C_1,C_2$。我们从$C_0,C_1,C_2$中挑选出所有在同一条直线上的点对$p_1,p_2,p_3$，这些点对大概率是第二层隐藏层神经元的临界点。
+\\subsection{排除非第二层隐藏层神经元临界点}
+我们选择的局部线性空间$M$的维度等于第一层隐藏层神经元的数量$d_1$，如果我们用坐标系表示，对于第二层任意一个神经元，只要其不是始终不激活，就至少与坐标系的一个轴相交，因此我们在每个坐标轴选择一个起点，在$M$的原点的邻域内选择3个终点。这样我们只需要进行$3\times d_1$次短距离搜索临界点就可以找到所有第二层隐藏层的临界点。但是
+
+\section{Experiments}
+我们的实验全都在Intel Core i9-14900KF CPU完成运行，提取使用的神经网络采用MNIST或CIFAR-10数据集进行训练。MNIST是包含海量28×28灰度手写数字0~9的经典基准数据集，主要用于深度学习入门、神经网络与基础图像分类算法的验证、模型调试和算法基线测试；CIFAR-10由32×32彩色实景图像组成，涵盖飞机、汽车、猫狗等 10 类真实物体，常用于卷积神经网络、图像识别、数据增强、对抗样本与模型鲁棒性等研究实验，二者都是深度学习领域用来快速验证网络结构有效性、作为学术论文基准对比的标准通用数据集。
+% 为了有效评估我们方法的的有效性，首先我们介绍评估的指标：
+% \textbf{}
+下面我们将使用章节4提到的两种方法对MNIST或CIFAR-10数据集上训练的神经网络进行参数提取的实验。
+\subsection{第一层隐藏层神经元参数恢复}
+Carlini et al的签名提取主要步骤包括收集临界点，恢复部分签名，合并部分签名、查找签名中缺失的条目、计算偏差、提升签名精度6个部分，在恢复部分签名的过程完成对当前隐藏层神经元临界点的辨别。我们的签名提取方法主要步骤包括收集临界点，辨别临界点，恢复部分签名，合并部分签名，查找签名中缺失的条目，计算偏差，提升签名精度7个部分，由于提升签名精度随着该层输入神经元的数量增多，时间占比较大，为了体现方法的差异性，我们的实验将提升签名精度从签名提取中单独列出来，由于浅层神经网络符号提取时间极快，我们不再单独列举。
+
+
+\begin{table}[htbp]
+  \centering
+  \caption{多个模型的第一层神经元参数恢复}
+  \begin{tabular}{c|c|c|c|c|c|c|c}
+    \hline
+    \multirow{2}{*}{Model} & \multirow{2}{*}{Approach} & \multicolumn{3}{c|}{Times} & \multicolumn{3}{c}{query} \\
+    \cline{3-8}
+    & & Signature & Improve  & Total & Signature & Improve & Total \\
+    \hline
+    MNIST $784-8^{(8)}-1$ & Ours & 3.5s & 89.4s  & 1m33s & $2^{16.66}$ & $2^{17.37}$ & $2^{18.06}$ \\
+    & Liu et al.\cite{cryptoeprint:2026/296} &  &  & 3m24s &  &  & $2^{21.59}$ \\
+    MNIST $784-16^{(8)}-1$ & Ours & 25s & 5m20s  & 5m45s & $2^{18.28}$ & $2^{19.72}$ & $2^{20.17}$ \\
+    & Liu et al.\cite{cryptoeprint:2026/296} & - & - & 6m17s & - & - & $2^{21.60}$ \\
+    CIFAR-10 $3072-8^{(8)}-1$ & Ours & 1m24s & 34m16s  & 35m40s & $2^{19.40}$ & $2^{18.80}$ & $2^{20.00}$ \\
+    & Liu et al.\cite{cryptoeprint:2026/296} & - & - & 56m48s & - & - & $2^{23.55}$ \\
+  \end{tabular}
+  \label{tab:result}
+\end{table}
+
+\subsection{第二层隐藏层神经元参数恢复}
+为正确评估我们方法的有效性，忽略因浮点计算精度问题导致的误差，我们的实验使用神经网络第一层的真实参数。采用我们方法实现的端到端的实验将在下一节中展示。
+\begin{table}[htbp]
+  \centering
+  \caption{多个模型的第二层神经元参数恢复}
+  \begin{tabular}{c|c|c|c|c|c|c|c}
+    \hline
+    \multirow{2}{*}{Model} & \multirow{2}{*}{Approach} & \multicolumn{3}{c|}{Times} & \multicolumn{3}{c}{query} \\
+    \cline{3-8}
+    & & Signature & Improve  & Total & Signature & Improve & Total \\
+    \hline
+    MNIST $784-8^{(8)}-1$ & Ours & 4s & 12s  & 16s & $2^{14.48}$ & $2^{12.65}$ & $2^{14.84}$ \\
+    & Liu et al.\cite{cryptoeprint:2026/296} &  &  & 3m24s &  &  & $2^{21.59}$ \\
+    MNIST $784-16^{(8)}-1$ & Ours & 9s & 26s  & 35s & $2^{16.38}$ & $2^{15.99}$ & $2^{17.20}$ \\
+    & Liu et al.\cite{cryptoeprint:2026/296} & - & - & 7m5s & - & - & $2^{24.21}$ \\
+    CIFAR-10 $3072-8^{(8)}-1$ & Ours & 6s & 17s  & 23s & $2^{14.54}$ & $2^{12.39}$ & $2^{14.83}$ \\
+    & Liu et al.\cite{cryptoeprint:2026/296} & - & - & 1h33m & - & - & $2^{26.15}$ \\
+    MNIST $784-32^{(8)}-1$ & Ours & 73s & 17s  & 90s & $2^{19.04}$ & $2^{14.79}$ & $2^{19.11}$ \\
+  \end{tabular}
+  \label{tab:result}
+\end{table}
+
+\subsection{完整神经网络参数提取}
+基于上述方法我们对2-3层神经网络尝试进行参数提取，与Carlini et al\cite{10.1007/978-3-030-56877-1_7}的工作进行对比。我们尝试用我们的方法对输入层（784以上）更多的神经网络进行提取，在对$784-8^{(8)}-1$进行模型提取时，我们使用提取的第一层神经元的参数，尽管我们的方法依旧能快速准确地发现大多数第二层神经元临界点，但是因为浮点计算精度的问题，某些第二层神经元的临界点不在同一条直线上，从而被我们的方法抛弃，导致我们无法恢复该点的权重，但是这往往说明第一层某些神经元参数误差较大，
+
+\section{Conclusion}
+在这项工作中，我们基于\cite{10.1007/978-3-030-56877-1_7}的工作，对随机搜寻神经元临界点查找目标层神经元临界点的方法进行改进，我们的方法证明在不需要计算逐个计算神经元的签名，也可以有效过滤目标层的神经元临界点，通过减少无意义的签名的计算，使得签名提取的速度和所需查询次数显著地降低，并且在更深更宽神经网络下也取得了良好的效果，这种方法适用于大部分神经网络架构。尽管目前我们的方法只能在提取神经网络前两层发挥作用，但是随着神经网络的层数和宽度的增加，相比随机搜索临界点，我们的方法将具有更优良效果。
+
+% \begin{credits}
+% \subsubsection{\ackname} A bold run-in heading in small font size at the end of the paper is
+% used for general acknowledgments, for example: This study was funded
+% by X (grant number Y).
+
+% \subsubsection{\discintname}
+% It is now necessary to declare any competing interests or to specifically
+% state that the authors have no competing interests. Please place the
+% statement with a bold run-in heading in small font size beneath the
+% (optional) acknowledgments\footnote{If EquinOCS, our proceedings submission
+% system, is used, then the disclaimer can be provided directly in the system.},
+% for example: The authors have no competing interests to declare that are
+% relevant to the content of this article. Or: Author A has received research
+% grants from Company W. Author B has received a speaker honorarium from
+% Company X and owns stock in Company Y. Author C is a member of committee Z.
+% \end{credits}
+%
+% ---- Bibliography ----
+%
+% BibTeX users should specify bibliography style 'splncs04'.
+% References will then be sorted and formatted in the correct style.
+%
+% \bibliographystyle{splncs04}
+% \bibliography{mybibliography}
+%
+% \begin{thebibliography}{8}
+% \bibitem{example}
+% Author, F.: Article title. Journal \textbf{2}(5), 99--110 (2016)
+
+% \bibitem{cryptoeprint:2026/296}
+% Liu, H., Siproudhis, A., Experton, S., Lorenz, P., Boura, C., Peyrin, T.: Navigating the Deep: End-to-End Extraction on Deep Neural Networks. Cryptology ePrint Archive, Paper 2026/296 (2026). \url{https://eprint.iacr.org/2026/296}
+
+% \bibitem{ref_carlini2020crypto}
+% Carlini, N., Jagielski, M., Mironov, I.: Cryptanalytic extraction of neural network models.
+% In: Micciancio, D., Ristenpart, T. (eds.) Advances in Cryptology -- CRYPTO 2020, pp. 189--218.
+% Springer, Cham (2020). \doi{10.1007/978-3-030-56877-1_7}
+
+% \bibitem{cryptoeprint:2023/1526}
+% Canales-Martínez, I.A., Chavez-Saab, J., Hambitzer, A., Rodríguez-Henríquez, F., Satpute, N., Shamir, A.: Polynomial time cryptanalytic extraction of neural network models. Cryptology ePrint Archive, Paper 2023/1526 (2023). \url{https://eprint.iacr.org/2023/1526}
+
+% \bibitem{NEURIPS2024_22ae669a}
+% Foerster, H., Mullins, R., Shumailov, I., Hayes, J.: Beyond slow signs in high-fidelity model extraction.
+% In: Globerson, A., et al. (eds.) Advances in Neural Information Processing Systems, vol. 37, pp. 19496–19522.
+% Curran Associates, Inc. (2024). \doi{10.52202/079017-0615}
+
+% \bibitem{oliynyk2023survey}
+% Oliynyk, D., Mayer, R., Rauber, A.: I know what you trained last summer: A survey on stealing machine learning models and defences. ACM Computing Surveys, 55(14s), 1–41 (2023). \doi{10.1145/3595292}
+
+
+
+% \end{thebibliography}
+
+\bibliographystyle{vancouver}   % 亚密/密码学常用也可以换 ieee
+\bibliography{tpyref}          % 对应你的bib文件名 ref.bib
+\end{document}

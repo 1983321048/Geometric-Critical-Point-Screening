@@ -1,0 +1,142 @@
+# Geometric Critical Point Screening — Cryptanalytic Extraction of Neural Network Models
+
+<p align="center">
+  <a href="https://github.com/1983321048/Geometric-Critical-Point-Screening">
+    <img src="https://img.shields.io/badge/GitHub-Repository-blue?logo=github" alt="GitHub Repository">
+  </a>
+  <a href="https://arxiv.org/abs/2003.04884">
+    <img src="https://img.shields.io/badge/Paper-CRYPTO'20-red?logo=arxiv" alt="CRYPTO'20 Paper">
+  </a>
+</p>
+
+> **Repository**: [github.com/1983321048/Geometric-Critical-Point-Screening](https://github.com/1983321048/Geometric-Critical-Point-Screening)  
+> *All future updates will be published at this repository.*
+
+This project implements the **model extraction attack** from the CRYPTO'20 paper [*"Cryptanalytic Extraction of Neural Network Models"*](https://arxiv.org/abs/2003.04884) by Carlini, Jagielski, and Mironov. The attack reconstructs the weights and biases of a fully-connected neural network (MLP) **layer by layer using only black-box queries**. We further extend the method with a **Geometric Critical Point Screening** technique that exploits hyperplane geometry to accelerate weight recovery significantly.
+
+---
+
+## Part 1: Environment & Dependencies
+
+### 1.1 Core Dependencies
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `numpy` | >=1.21.0 | Matrix operations, random number generation, linear algebra |
+| `scipy` | >=1.7.0 | SVD decomposition, linear assignment, signal processing |
+| `jax` | >=0.4.0 | Automatic differentiation, JIT compilation, gradient computation |
+| `jaxlib` | >=0.4.0 | JAX low-level XLA runtime |
+| `optax` | >=0.1.0 | JAX optimizer library (Adam, etc.) |
+| `matplotlib` | >=3.5.0 | Data visualization and heatmaps |
+| `networkx` | >=2.6.0 | Graph algorithms for neuron matching |
+
+### 1.2 Optional Dependencies
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `tensorflow` | >=2.8.0 | MNIST / CIFAR-10 dataset loading |
+| `torch` | >=1.10.0 | Fallback dataset loader (when TensorFlow is unavailable) |
+| `torchvision` | >=0.11.0 | Fallback dataset loader |
+| `keras` | >=2.8.0 | White-box Keras model interface |
+| `pandas` | >=1.3.0 | Auxiliary data processing utilities |
+
+### 1.3 Installation
+
+#### Option 1: `requirements.txt` (Recommended)
+
+```bash
+pip install -r requirements.txt
+```
+
+#### Option 2: Core Packages Only
+
+```bash
+pip install numpy scipy jax jaxlib optax matplotlib networkx
+```
+
+#### Option 3: Core + Dataset Support
+
+```bash
+pip install numpy scipy jax jaxlib optax matplotlib networkx tensorflow
+```
+
+> **Note**: JAX/XLA may be tricky to install in certain environments. If you run into trouble, consult the [official JAX installation guide](https://jax.readthedocs.io/en/latest/installation.html).
+
+---
+
+## Part 2: Project Structure
+
+```
+Geometric Critical Point Screening/
+├── README                              # This document
+├── requirements.txt                    # Python dependency manifest
+├── CONTRIBUTING                        # Google contribution guidelines
+│
+├── [Core Attack Scripts]
+│   ├── Geometric_1.py                  # Geometric critical point screening attack v1 (test1/test2)
+│   └── Geometric_2.py                  # Geometric critical point screening attack v2
+│
+├── [Model Training Scripts]
+│   ├── train_models_mnist.py           # MNIST binary classification (digit 0 vs 1)
+│   └── train_models_cifar10.py         # CIFAR-10 multi-class classification
+│
+├── src/                                # Core source modules
+│   ├── global_vars.py                  # Global configuration, hyperparameters, CHEATING flag
+│   ├── utils.py                        # Black-box query interface, forward pass, quality checks
+│   ├── find_witnesses.py               # Critical point search via binary search on ReLU boundaries
+│   ├── hyperplane_normal.py            # Hyperplane normal estimation (gradients + least squares)
+│   ├── point_class.py                  # Point class for encapsulating critical point metadata
+│   ├── analysis_point.py               # Critical point analysis (neuron assignment, heatmap viz)
+│   ├── layer_recovery.py               # Layer-by-layer recovery (JAX-accelerated pairing)
+│   ├── sign_recovery.py                # Sign recovery module
+│   ├── soe.py                          # System-of-Equations sign recovery
+│   ├── refine_precision.py             # Precision refinement via optax tuning
+│   ├── last_hidden.py                  # Last hidden layer recovery
+│   ├── blackbox.py                     # Black-box DNN analysis toolkit
+│   ├── whitebox.py                     # White-box analysis (Keras weight extraction)
+│   └── common.py                       # Common utilities (timestamps, config)
+│
+├── cryptanalytic-v4.7-add/             # Original paper experiment backup
+├── rubbish/                            # Deprecated / legacy scripts
+├── data/                               # Dataset cache (CIFAR-10, etc.)
+└── models/                             # Pre-trained model checkpoints (.pkl)
+```
+
+---
+
+## Part 3: Quick Start
+
+### 3.1 Train Example Models
+
+```bash
+# MNIST binary classification
+python train_models_mnist.py 784-64-64-1 42
+python train_models_mnist.py 784-8-8-8-8-8-8-8-8-1 42
+python train_models_mnist.py 784-8-8-8-8-8-8-8-8-8-8-8-8-8-8-8-8-1 42
+python train_models_mnist.py 784-128-128-1 42
+python train_models_mnist.py 784-256-256-1 42
+
+# CIFAR-10 multi-class classification
+python train_models_cifar10.py 3072-8-8-8-8-8-8-8-8-1 42
+```
+
+**Argument format**: `<script_name> <network_architecture> <random_seed>`
+
+**Architecture format**: `input_dim-hidden1-hidden2-...-output_dim`
+
+### 3.2 Execute the Extraction Attack
+
+#### Geometric Critical Point Screening (Recommended)
+
+```bash
+python Geometric_1.py <network_architecture> <random_seed>
+```
+
+Example:
+```bash
+python Geometric_1.py 784-8-8-8-8-8-8-8-8-1 42
+```
+
+This script offers two attack modes:
+Geometric_1.py — Recover the first layer only
+Geometric_2.py — Recover the second layer only

@@ -1,0 +1,27 @@
+# Core dependencies
+numpy>=1.21.0
+scipy>=1.7.0
+
+# JAX ecosystem (automatic differentiation & JIT compilation)
+jax>=0.4.0
+jaxlib>=0.4.0
+optax>=0.1.0
+
+# Visualization
+matplotlib>=3.5.0
+
+# Graph algorithms
+networkx>=2.6.0
+
+# Optional: Dataset loading (MNIST / CIFAR-10)
+tensorflow>=2.8.0
+
+# Optional: Alternative dataset loading (fallback when TensorFlow unavailable)
+torch>=1.10.0
+torchvision>=0.11.0
+
+# Optional: Whitebox model interface
+keras>=2.8.0
+
+# Optional: Data processing
+pandas>=1.3.0
